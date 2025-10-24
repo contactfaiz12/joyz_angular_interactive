@@ -1,0 +1,44 @@
+.container {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+}
+
+.input-section,
+.output-section {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #f9f9f9;
+}
+
+textarea {
+  width: 100%;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  box-sizing: border-box;
+}
+
+.note {
+  font-size: 0.8rem;
+  color: #555;
+  margin-top: 1rem;
+}
+
+.tree-box ul {
+  list-style-type: none;
+  padding-left: 1rem;
+  margin: 0;
+}
+
+.tree-box li {
+  margin: 0.25rem 0;
+}

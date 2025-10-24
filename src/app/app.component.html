@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="input-section">
+    <h2>Tree Input</h2>
+    <textarea
+      [(ngModel)]="treeInput"
+      (input)="updateTree()"
+      rows="15"
+      cols="30"
+      placeholder="Enter tree JSON here">
+    </textarea>
+
+    <h3>Root Node</h3>
+    <input
+      type="text"
+      [(ngModel)]="root"
+      placeholder="Enter root (e.g., 'a')" />
+
+    <p class="note">Edit the JSON or root to to get new output</p>
+  </div>
+
+  <div class="output-section">
+    <h2>Rendered Tree</h2>
+    <div class="tree-box" *ngIf="root && tree && objectKeys(tree).length > 0">
+      <ng-template #renderNode let-node let-isRoot="isRoot">
+        <li>
+          <span *ngIf="!isRoot">- </span>{{ node }}
+          <ul *ngIf="getChildren(node).length > 0">
+            <ng-container *ngFor="let child of getChildren(node)">
+              <ng-container 
+                *ngTemplateOutlet="renderNode; context: { $implicit: child, isRoot: false }">
+              </ng-container>
+            </ng-container>
+          </ul>
+        </li>
+      </ng-template>
+
+      <ul>
+        <ng-container 
+          *ngTemplateOutlet="renderNode; context: { $implicit: root, isRoot: true }">
+        </ng-container>
+      </ul>
+    </div>
+
+    <div *ngIf="!root || objectKeys(tree).length === 0">
+      <em>Please enter a valid tree JSON and root node.</em>
+    </div>
+  </div>
+</div>
